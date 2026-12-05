@@ -465,3 +465,12 @@
   .bedroom-fabric-table td{padding:16px 14px}
   .bedroom-fabric-table th:first-child{width:40%}
 }
+
+/* Office copy: keep contextual links visibly underlined. */
+.office-curtains-page main p a:not(.btn),
+.office-curtains-page main li a:not(.btn),
+.office-curtains-page .space-card span a:not(.btn) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
