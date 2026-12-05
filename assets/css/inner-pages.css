@@ -474,3 +474,6 @@
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
+
+/* Process cards retain their sequence without outside list markers. */
+ol.bedroom-process-cards { list-style: none; padding-left: 0; }
