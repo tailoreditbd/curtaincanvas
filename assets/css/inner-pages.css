@@ -626,3 +626,15 @@ ol.bedroom-process-cards { list-style: none; padding-left: 0; }
 /* Intro paragraphs match the section-heading copy below. */
 .centered-project-content .text-only-intro .inner-hero-copy{max-width:760px;margin-inline:auto;font-size:clamp(.9rem,.95vw,.98rem);line-height:1.8}
 @media(max-width:767.98px){.centered-project-content .text-only-intro .inner-hero-copy{font-size:.94rem;line-height:1.8}}
+
+/* Google review cards follow Curtain Canvas's dark and gold palette. */
+.google-review-card,.google-review-card:nth-child(n){background:#100e0b;color:#d8d2c7;border:1px solid var(--line);box-shadow:0 4px 16px rgba(0,0,0,.16)}
+.google-review-author .google-review-name{color:#f4eee5}
+.google-review-card .google-review-source,.google-review-card .google-review-summary-label{color:#a69b8c}
+.google-review-card .google-review-summary,.google-review-card .google-review-full,.google-review-card .google-review-full p{color:#d8d2c7}
+.google-review-card .google-review-stars,.google-review-card .google-review-link{color:var(--gold)}
+.google-review-avatar-fallback{background:rgba(184,138,74,.15);color:var(--gold)}
+.google-reviews-button{background:transparent;border:1px solid rgba(207,176,125,.55);color:#dfd6c8}
+.google-reviews-button:hover,.google-reviews-button:focus-visible{background:var(--gold);border-color:var(--gold);color:#0a0908}
+@media(hover:hover) and (pointer:fine){.google-review-card:nth-child(n):hover{border-color:var(--gold);box-shadow:0 14px 32px rgba(184,138,74,.14)}}
+.google-review-card:focus-within{box-shadow:0 0 0 2px var(--gold)}
