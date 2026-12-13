@@ -267,6 +267,20 @@
     arrangeReviews();
     mobileReviews.addEventListener('change', arrangeReviews);
   });
+  document.querySelectorAll('.video-preview').forEach((preview) => {
+    preview.addEventListener('click', (event) => {
+      const frame = preview.parentElement.querySelector('iframe[data-video-src]');
+      if (!frame) return;
+      event.preventDefault();
+      const url = new URL(frame.dataset.videoSrc);
+      url.searchParams.set('autoplay', '1');
+      url.searchParams.set('playsinline', '1');
+      url.searchParams.set('rel', '0');
+      frame.src = url.href;
+      preview.parentElement.classList.add('video-playing');
+      frame.focus();
+    });
+  });
   document.querySelectorAll('.video-carousel').forEach((carousel) => {
     carousel.addEventListener('slide.bs.carousel', () => {
       carousel.querySelectorAll('iframe[src*="youtube.com/embed/"]').forEach((frame) => {
