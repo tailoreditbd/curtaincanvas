@@ -603,3 +603,8 @@ ol.bedroom-process-cards { list-style: none; padding-left: 0; }
 .review-video-stories .review-video-story-caption{padding:12px 6px 8px}
 .review-video-stories .review-video-story-caption>p{font-size:1.05rem;line-height:1.4}
 .review-video-stories .video-preview-play{width:44px;height:32px;font-size:1.25rem}
+
+/* Clickable pagination below the four-video slider. */
+.review-video-stories .review-video-slider{padding-bottom:42px}
+.review-video-pagination .swiper-pagination-bullet{min-width:10px;height:10px}
+.review-video-pagination .swiper-pagination-bullet:focus-visible{outline:2px solid var(--gold);outline-offset:4px}

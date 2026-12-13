@@ -275,13 +275,19 @@
       autoplay: reduceMotion ? false : { delay: 2000, disableOnInteraction: false, pauseOnMouseEnter: true },
       keyboard: { enabled: true, onlyInViewport: true }, a11y: { enabled: true },
       breakpoints: { 576: { slidesPerView: 2 }, 992: { slidesPerView: 4 } },
+      pagination: { el: reviewVideoSlider.querySelector('.review-video-pagination'), clickable: true },
       on: { slideChangeTransitionStart: () => {
         reviewVideoSlider.querySelectorAll('iframe[src]').forEach((frame) => {
           frame.contentWindow?.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: '' }), 'https://www.youtube.com');
         });
       } }
     });
-    reviewVideoSlider.addEventListener('focusin', () => slider.autoplay?.stop());
+    reviewVideoSlider.addEventListener('focusin', (event) => {
+      if (!event.target.closest('.review-video-pagination')) slider.autoplay?.stop();
+    });
+    reviewVideoSlider.querySelector('.review-video-pagination')?.addEventListener('click', () => {
+      if (!reduceMotion) slider.autoplay?.start();
+    });
     reviewVideoSlider.addEventListener('focusout', () => {
       requestAnimationFrame(() => {
         if (!reduceMotion && !reviewVideoSlider.contains(document.activeElement) && !reviewVideoSlider.querySelector('.video-playing')) slider.autoplay?.start();
