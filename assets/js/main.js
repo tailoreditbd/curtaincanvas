@@ -249,7 +249,7 @@
       const currentFrame = inner.querySelector('.carousel-item.active .video-frame');
       const currentIndex = Math.max(0, frames.indexOf(currentFrame));
       window.bootstrap?.Carousel.getInstance(reviewsPageCarousel)?.dispose();
-      const perSlide = mobileReviews.matches ? 1 : 2;
+      const perSlide = reviewsPageCarousel.dataset.videosPerSlide === '1' || mobileReviews.matches ? 1 : 2;
       const slides = document.createDocumentFragment();
       for (let index = 0; index < frames.length; index += perSlide) {
         const slide = document.createElement('div');
@@ -267,11 +267,33 @@
     arrangeReviews();
     mobileReviews.addEventListener('change', arrangeReviews);
   });
+  const reviewVideoSlider = document.getElementById('reviewsPageVideoSlider');
+  if (reviewVideoSlider && window.Swiper) {
+    const slider = new window.Swiper(reviewVideoSlider, {
+      slidesPerView: 1, slidesPerGroup: 1, speed: reduceMotion ? 0 : 600,
+      spaceBetween: 24, loop: true, grabCursor: true,
+      autoplay: reduceMotion ? false : { delay: 2000, disableOnInteraction: false, pauseOnMouseEnter: true },
+      keyboard: { enabled: true, onlyInViewport: true }, a11y: { enabled: true },
+      breakpoints: { 576: { slidesPerView: 2 }, 992: { slidesPerView: 4 } },
+      on: { slideChangeTransitionStart: () => {
+        reviewVideoSlider.querySelectorAll('iframe[src]').forEach((frame) => {
+          frame.contentWindow?.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: '' }), 'https://www.youtube.com');
+        });
+      } }
+    });
+    reviewVideoSlider.addEventListener('focusin', () => slider.autoplay?.stop());
+    reviewVideoSlider.addEventListener('focusout', () => {
+      requestAnimationFrame(() => {
+        if (!reduceMotion && !reviewVideoSlider.contains(document.activeElement) && !reviewVideoSlider.querySelector('.video-playing')) slider.autoplay?.start();
+      });
+    });
+  }
   document.querySelectorAll('.video-preview').forEach((preview) => {
     preview.addEventListener('click', (event) => {
       const frame = preview.parentElement.querySelector('iframe[data-video-src]');
       if (!frame) return;
       event.preventDefault();
+      preview.closest('.review-video-slider')?.swiper?.autoplay?.stop();
       const url = new URL(frame.dataset.videoSrc);
       url.searchParams.set('autoplay', '1');
       url.searchParams.set('playsinline', '1');

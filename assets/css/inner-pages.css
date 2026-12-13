@@ -573,3 +573,33 @@ ol.bedroom-process-cards { list-style: none; padding-left: 0; }
 .compact-review-videos .video-preview-play{width:56px;height:40px;font-size:1.6rem}
 .compact-review-videos .video-preview-title{padding:12px 14px 26px;font-size:.75rem}
 @media(max-width:767.98px){.compact-review-videos .video-carousel{max-width:360px}.compact-review-videos .video-only-grid{padding:14px;gap:14px}}
+
+/* One review video per slide at every screen size. */
+.compact-review-videos .video-carousel{max-width:440px}
+.compact-review-videos .video-only-grid-one .video-frame{width:100%;max-width:none}
+
+/* HairTreat-style review stories: swipe, one-card advances and dots. */
+.review-video-slider{max-width:920px;margin-inline:auto;padding:0 4px 42px;--swiper-theme-color:var(--gold)}
+.review-video-slider .swiper-slide{height:auto}
+.review-video-story{height:100%;padding:12px;border:1px solid var(--line);border-radius:18px;background:#100e0b;overflow:hidden}
+.review-video-story .video-frame{width:100%;max-width:none;aspect-ratio:16/9;border-radius:10px;box-shadow:none}
+.review-video-story-caption{padding:18px 8px 10px}
+.review-video-story-caption>span{color:var(--gold);font-size:.58rem;letter-spacing:.16em;text-transform:uppercase}
+.review-video-story-caption>p{font-family:var(--serif);font-size:1.35rem;line-height:1.3;margin:10px 0 0;color:#eee8dc}
+.review-video-pagination.swiper-pagination{bottom:0}
+.review-video-pagination .swiper-pagination-bullet{width:8px;height:8px;background:#8f877b;opacity:.5;transition:width .25s ease}
+.review-video-pagination .swiper-pagination-bullet-active{width:24px;border-radius:8px;background:var(--gold);opacity:1}
+.review-video-story .video-preview-play{width:54px;height:38px;font-size:1.5rem}
+.review-video-story .video-preview-title{display:none}
+@media(max-width:767.98px){.review-video-slider{max-width:420px}.review-video-story-caption>p{font-size:1.2rem}}
+
+/* One video at a time, with no pagination dots. */
+.review-video-slider{max-width:480px;padding:0 4px}
+
+/* Review slider fills its section while retaining one video per slide. */
+.review-video-stories .review-video-slider{width:100%;max-width:none;padding:0}
+
+.review-video-stories .review-video-story{padding:8px;border-radius:12px}
+.review-video-stories .review-video-story-caption{padding:12px 6px 8px}
+.review-video-stories .review-video-story-caption>p{font-size:1.05rem;line-height:1.4}
+.review-video-stories .video-preview-play{width:44px;height:32px;font-size:1.25rem}
