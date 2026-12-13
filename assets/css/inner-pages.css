@@ -477,3 +477,22 @@
 
 /* Process cards retain their sequence without outside list markers. */
 ol.bedroom-process-cards { list-style: none; padding-left: 0; }
+
+.sofa-covers-page .decision-grid,.sofa-covers-page .service-grid-five{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:991.98px){.sofa-covers-page .decision-grid,.sofa-covers-page .service-grid-five{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:575.98px){.sofa-covers-page .decision-grid,.sofa-covers-page .service-grid-five{grid-template-columns:1fr}}
+
+/* Sofa cover fabric comparison: normal text in the site palette. */
+.sofa-covers-page .sofa-fabric-table-wrap{overflow-x:auto;border:1px solid var(--line)}
+.sofa-covers-page .sofa-fabric-table{width:100%;min-width:540px;border-collapse:collapse;background:#100e0b;color:#d8d2c7;font-family:var(--sans);font-size:.95rem;line-height:1.8}
+.sofa-covers-page .sofa-fabric-table th,.sofa-covers-page .sofa-fabric-table td{padding:20px 24px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);background:transparent;box-shadow:none}
+.sofa-covers-page .sofa-fabric-table thead th{background:rgba(184,138,74,.1);color:var(--gold);font-size:.8rem;font-weight:500;letter-spacing:.06em}
+.sofa-covers-page .sofa-fabric-table td:first-child{width:32%;font-weight:400;color:#eee8dc}
+.sofa-covers-page .sofa-fabric-table tbody tr:nth-child(even){background:rgba(255,255,255,.025)}
+.sofa-covers-page .sofa-fabric-table tbody tr:last-child td{border-bottom:0}
+@media(max-width:575.98px){.sofa-covers-page .sofa-fabric-table th,.sofa-covers-page .sofa-fabric-table td{padding:16px;font-size:.85rem}}
+
+/* Keep contextual product links visibly underlined. */
+.sofa-covers-page main p a:not(.btn),
+.sofa-covers-page main li a:not(.btn),
+.sofa-covers-page main td a:not(.btn){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
