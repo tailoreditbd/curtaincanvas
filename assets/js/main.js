@@ -97,25 +97,51 @@
     });
   });
 
-  document.querySelectorAll('.collection-category-title').forEach((category) => {
-    category.setAttribute('aria-expanded', 'false');
-    category.addEventListener('click', (event) => {
-      if (window.innerWidth >= 992) return;
-      event.preventDefault();
-      event.stopPropagation();
-
-      const group = category.closest('.collection-menu-group');
-      const menu = category.closest('.collection-menu-grid');
-      if (!group || !menu) return;
-      const willOpen = !group.classList.contains('submenu-open');
-
-      menu.querySelectorAll('.collection-menu-group.submenu-open').forEach((openGroup) => {
-        openGroup.classList.remove('submenu-open');
-        openGroup.querySelector('.collection-category-title')?.setAttribute('aria-expanded', 'false');
+  document.querySelectorAll('.collection-menu-group').forEach((group, index) => {
+    const category = group.querySelector('.collection-category-title');
+    const submenu = group.querySelector('ul');
+    if (!category || !submenu) return;
+    const toggle = group.querySelector('.collection-submenu-toggle') || document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'collection-submenu-toggle';
+    toggle.setAttribute('aria-label', 'Open ' + category.textContent.trim() + ' submenu');
+    submenu.id = 'collection-submenu-' + index;
+    toggle.setAttribute('aria-controls', submenu.id);
+    toggle.setAttribute('aria-expanded', 'false');
+    category.after(toggle);
+    const setOpen = (open) => {
+      group.classList.toggle('submenu-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      group.classList.remove('submenu-left');
+      if (open && submenu.getBoundingClientRect().right > window.innerWidth - 16) group.classList.add('submenu-left');
+    };
+    const open = () => {
+      group.parentElement.querySelectorAll('.collection-submenu-toggle').forEach((other) => {
+        if (other !== toggle) {
+          other.closest('.collection-menu-group').classList.remove('submenu-open', 'submenu-left');
+          other.setAttribute('aria-expanded', 'false');
+        }
       });
-      group.classList.toggle('submenu-open', willOpen);
-      category.setAttribute('aria-expanded', String(willOpen));
+      setOpen(true);
+    };
+    toggle.addEventListener('click', (event) => {
+      event.stopPropagation();
+      if (group.classList.contains('submenu-open')) setOpen(false); else open();
     });
+    group.addEventListener('mouseenter', () => { if (hoverNavigation.matches) open(); });
+    group.addEventListener('mouseleave', () => { if (hoverNavigation.matches) setOpen(false); });
+    group.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault(); event.stopPropagation(); setOpen(false); toggle.focus();
+      }
+      if (event.key === 'ArrowRight' && event.target === toggle) {
+        event.preventDefault(); open(); submenu.querySelector('a')?.focus();
+      }
+    });
+    group.addEventListener('focusout', () => {
+      requestAnimationFrame(() => { if (!group.contains(document.activeElement)) setOpen(false); });
+    });
+    group.closest('.nav-item').addEventListener('hidden.bs.dropdown', () => setOpen(false));
   });
 
   const hero = document.querySelector('.hero');

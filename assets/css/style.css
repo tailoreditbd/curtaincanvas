@@ -299,3 +299,31 @@ body{font-size:16px}
 @media(hover:none){.home-service-card:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.home-service-card,.home-service-card h3{transition:none}.home-service-card:hover,.home-service-card:focus-visible{transform:none}}
 .footer-bottom a[href="https://tailoreditbd.com/"]{text-decoration:underline;text-decoration-color:#fff;text-underline-offset:4px}
+
+/* Compact collection dropdown and side submenus */
+.collection-dropdown{position:relative}
+.collection-mega-menu{left:0!important;right:auto!important;transform:none!important;width:340px;padding:14px 18px;margin:0;overflow:visible}
+.collection-menu-head{display:none}
+.collection-menu-grid{display:block}
+.collection-menu-group{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 36px;padding:0;border:0}
+.collection-category-title{margin:0!important;padding:14px 10px!important;font-family:var(--sans);font-size:.68rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;line-height:1.4;color:#d8d2c7}
+.collection-category-title span,.collection-category-title::after,.collection-menu-custom>p,.collection-menu-custom>.collection-menu-cta{display:none!important}
+.collection-category-title:hover,.collection-category-title:focus-visible{color:var(--gold);background:rgba(184,138,74,.08)}
+.collection-submenu-toggle{display:grid;place-items:center;align-self:stretch;border:0;background:transparent;color:#d8d2c7}
+.collection-submenu-toggle::after{content:"";width:6px;height:6px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+.collection-submenu-toggle:hover,.collection-submenu-toggle[aria-expanded="true"]{color:var(--gold);background:rgba(184,138,74,.08)}
+.collection-submenu-toggle:focus-visible{outline:1px solid var(--gold);outline-offset:-2px}
+.collection-menu-group>ul{display:none;position:absolute;left:100%;top:0;width:310px;padding:14px 18px;background:#0b0907;border:1px solid rgba(215,190,150,.2);box-shadow:0 22px 60px rgba(0,0,0,.42);z-index:1101}
+.collection-menu-group.submenu-open>ul{display:block}
+.collection-menu-group.submenu-left>ul{left:auto;right:100%}
+.collection-menu-group li+li{margin:0}
+.collection-menu-group li a{padding:14px 10px;color:#d8d2c7;font-size:.68rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;line-height:1.4}
+.collection-menu-group li a::before{display:none}
+.collection-menu-group li a:hover{padding-left:10px;color:var(--gold);background:rgba(184,138,74,.08)}
+@media(max-width:991.98px){
+ .collection-mega-menu{width:100%;padding:8px 10px;overflow-y:auto}
+ .collection-menu-group>ul,.collection-menu-group.submenu-left>ul{position:static;grid-column:1/-1;width:100%;padding:0 0 10px 16px!important;border:0;border-left:1px solid var(--line);box-shadow:none;background:transparent}
+ .collection-menu-group.submenu-open>.seasonal-menu-list{display:block}
+ .collection-submenu-toggle{min-height:46px}
+ .collection-submenu-toggle[aria-expanded="true"]::after{transform:rotate(135deg)}
+}
