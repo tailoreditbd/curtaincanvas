@@ -608,3 +608,21 @@ ol.bedroom-process-cards { list-style: none; padding-left: 0; }
 .review-video-stories .review-video-slider{padding-bottom:42px}
 .review-video-pagination .swiper-pagination-bullet{min-width:10px;height:10px}
 .review-video-pagination .swiper-pagination-bullet:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+
+/* Center the client projects and reviews page content. */
+.centered-project-content main{text-align:center}
+.centered-project-content .inner-heading{margin-inline:auto}
+.centered-project-content .page-breadcrumb-content .breadcrumbs{justify-content:center}
+.centered-project-content .inner-hero-content,.centered-project-content .inner-hero-copy{margin-inline:auto}
+.centered-project-content .google-reviews-heading{flex-direction:column;align-items:center;gap:24px}
+.centered-project-content .google-reviews-heading .inner-heading{margin-inline:auto}
+.centered-project-content .google-review-author{justify-content:center;flex-wrap:wrap}
+.centered-project-content .google-review-author .google-review-logo{margin-left:0}
+.centered-project-content .google-review-stars{justify-content:center}
+.centered-project-content .accordion-button{position:relative;justify-content:center;text-align:center;padding-inline:48px}
+.centered-project-content .accordion-button::after{position:absolute;right:20px;margin-left:0}
+.centered-project-content .accordion-body{text-align:center}
+
+/* Intro paragraphs match the section-heading copy below. */
+.centered-project-content .text-only-intro .inner-hero-copy{max-width:760px;margin-inline:auto;font-size:clamp(.9rem,.95vw,.98rem);line-height:1.8}
+@media(max-width:767.98px){.centered-project-content .text-only-intro .inner-hero-copy{font-size:.94rem;line-height:1.8}}
