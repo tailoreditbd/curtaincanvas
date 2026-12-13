@@ -1,4 +1,9 @@
 RewriteEngine On
+
+# Permanent collection landing-page URL (supports subdirectory installs).
+RewriteCond %{REQUEST_URI} ^(.*/)curtain-collection/our-luxury-curtain-collection-in-bangladesh(?:/index\.html)?/?$
+RewriteRule ^curtain-collection/our-luxury-curtain-collection-in-bangladesh(?:/index\.html)?/?$ %1curtain-collection/ [R=301,L]
+
 RewriteCond %{REQUEST_URI} ^(.*)/collection/(.*)$
 RewriteRule ^collection/(.*)$ %1/curtain-collection/%2 [R=301,L]
 RewriteCond %{REQUEST_URI} ^(.*/)about/(?:reviews|curtain-canvas-reviews)/?$
